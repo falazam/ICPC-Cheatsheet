@@ -1,24 +1,19 @@
 sort(P.begin(), P.end());
+P.erase(unique(P.begin(), P.end()), P.end());
+
 vector<PT> cnv;
-int sz = 0;
-for (auto p: P) {
-  while (sz > 1 && ((p - cnv[sz - 2]) ^ (cnv[sz - 1] - cnv[sz - 2])) < 0) {
-    cnv.pop_back();
-    sz--;
+if (P.size() <= 1) cnv = P;
+else {
+  for (int i = 0; i < (int)P.size(); i++) {
+    while (cnv.size() >= 2 && ((P[i] - cnv[cnv.size()-2]) ^ (cnv.back() - cnv[cnv.size()-2])) < 0)
+      cnv.pop_back();
+    cnv.push_back(P[i]);
   }
-  cnv.push_back(p);
-  sz++;
-}
-reverse(P.begin(), P.end());
-int kaf = sz;
-for (auto p: P) {
-  while (sz > kaf && ((p - cnv[sz - 2]) ^ (cnv[sz - 1] - cnv[sz - 2])) < 0) {
-    cnv.pop_back();
-    sz--;
+  int kaf = cnv.size() + 1;
+  for (int i = (int)P.size() - 2; i >= 0; i--) {
+    while ((int)cnv.size() >= kaf && ((P[i] - cnv[cnv.size()-2]) ^ (cnv.back() - cnv[cnv.size()-2])) < 0)
+      cnv.pop_back();
+    cnv.push_back(P[i]);
   }
-  cnv.push_back(p);
-  sz++;
+  cnv.pop_back();
 }
-sort(cnv.begin(), cnv.end());
-sz = unique(cnv.begin(), cnv.end()) - cnv.begin();
-cnv.resize(sz);
